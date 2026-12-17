@@ -1,97 +1,630 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rows &amp; Routes – Flight Journal</title>
-<meta name="description" content="Rows &amp; Routes is a flight journal for iPhone. Log every trip, see your flying life on a globe, and bring your history over for free.">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<style>
-  :root {
-    --bg: #F5F3EE;
-    --card: #FFFFFF;
-    --ink: #111936;
-    --ink-soft: #5A6178;
-    --gold: #C68112;
-    --navy: #111936;
-    --line: rgba(17, 25, 54, 0.1);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0B1027;
-      --card: #141B3A;
-      --ink: #F4F6FA;
-      --ink-soft: #A9B0C7;
-      --gold: #FFC247;
-      --line: rgba(244, 246, 250, 0.12);
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rows &amp; Routes – Flight Journal for iPhone</title>
+  <meta name="description" content="Every flight you've ever taken, on one 3D globe. Bring your history over for free from myFlightradar24, FlightMemory, TripIt, spreadsheets, e-mails and Wallet passes. Now on the App Store for iPhone.">
+  <meta name="theme-color" content="#090E24">
+  <meta name="apple-itunes-app" content="app-id=6833951586">
+  <link rel="canonical" href="https://www.rowsandroutes.com/">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.rowsandroutes.com/">
+  <meta property="og:site_name" content="Rows &amp; Routes">
+  <meta property="og:title" content="Rows &amp; Routes – Your flying life, on one globe">
+  <meta property="og:description" content="A flight journal for iPhone. Log every trip, see your flights on a 3D globe, and bring your entire history over for free. No account, no ads, no tracking.">
+  <meta property="og:image" content="https://www.rowsandroutes.com/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rows &amp; Routes iPhone flight journal showing a 3D globe of flight routes, stats and shareable posters">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rows &amp; Routes – Your flying life, on one globe">
+  <meta name="twitter:description" content="A flight journal for iPhone with free history imports, 3D globe, deep stats, Year in Review and route posters. Now on the App Store.">
+  <meta name="twitter:image" content="https://www.rowsandroutes.com/assets/og-image.jpg">
+
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Rows & Routes – Flight Journal",
+    "operatingSystem": "iOS",
+    "applicationCategory": "TravelApplication",
+    "url": "https://www.rowsandroutes.com/",
+    "downloadUrl": "https://apps.apple.com/app/id6833951586",
+    "description": "A flight journal for iPhone. Log every trip, see your flying life on a 3D globe, and bring your history over for free.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "MILIVON",
+      "url": "https://www.milivon.com"
     }
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: var(--bg);
-    color: var(--ink);
-    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  main { max-width: 760px; margin: 0 auto; padding: 72px 20px 40px; }
-  .hero { text-align: center; }
-  .hero img { width: 112px; height: 112px; border-radius: 25px; box-shadow: 0 12px 32px rgba(17, 25, 54, 0.25); }
-  h1 { font: 700 44px/1.1 -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "SF Pro Display", sans-serif; letter-spacing: -0.02em; margin-top: 28px; }
-  h1 .amp { color: var(--gold); }
-  .tagline { color: var(--ink-soft); font-size: 20px; margin-top: 10px; }
-  .badge {
-    display: inline-block; margin-top: 28px; padding: 12px 22px; border-radius: 999px;
-    background: var(--navy); color: #fff; font-weight: 600; font-size: 15px;
-  }
-  @media (prefers-color-scheme: dark) { .badge { background: var(--gold); color: #111936; } }
-  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 56px; }
-  .feature { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
-  .feature h2 { font-size: 17px; margin-bottom: 6px; }
-  .feature p { color: var(--ink-soft); font-size: 15px; }
-  section.support { margin-top: 56px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
-  section.support h2 { font-size: 22px; margin-bottom: 8px; }
-  section.support p { color: var(--ink-soft); }
-  section.support p + p { margin-top: 10px; }
-  a { color: var(--gold); font-weight: 600; text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  footer { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; color: var(--ink-soft); font-size: 14px; text-align: center; }
-  footer a { color: inherit; font-weight: 500; }
-  @media (max-width: 480px) { h1 { font-size: 36px; } main { padding-top: 48px; } }
-</style>
+  </script>
 </head>
 <body>
-<main>
-  <div class="hero">
-    <img src="icon.png" alt="Rows &amp; Routes app icon" width="112" height="112">
-    <h1>Rows <span class="amp">&amp;</span> Routes</h1>
-    <p class="tagline">Your flying life, on one globe.</p>
-    <span class="badge">Coming soon to the App Store for iPhone</span>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a href="#top" class="brand-link" aria-label="Rows &amp; Routes home">
+        <img class="brand-icon" src="icon.png" alt="" width="32" height="32">
+        <span class="wordmark">ROWS <span class="amp">&amp;</span> ROUTES</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#imports">Free Imports</a>
+        <a href="#logbook">Logbook</a>
+        <a href="#stats">Stats &amp; Posters</a>
+        <a href="#first-class">First Class</a>
+        <a href="#support">Support</a>
+      </nav>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6833951586" target="_blank" rel="noopener">
+        Download
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <svg class="hero-meridian" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+        <circle cx="300" cy="300" r="280" stroke="white" stroke-width="1" stroke-dasharray="3 7"/>
+        <circle cx="300" cy="300" r="215" stroke="white" stroke-width="1"/>
+        <ellipse cx="300" cy="300" rx="120" ry="280" stroke="white" stroke-width="1"/>
+        <ellipse cx="300" cy="300" rx="280" ry="110" stroke="white" stroke-width="1" stroke-dasharray="4 8"/>
+        <path d="M90 190 Q 300 40 510 210" stroke="#FFC247" stroke-width="1.5"/>
+      </svg>
+
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="live-pill">
+            <span class="live-dot" aria-hidden="true"></span>
+            Now live on the App Store for iPhone
+          </span>
+          <h1>Every flight you've ever taken, <span class="gold">on one globe.</span></h1>
+          <p class="hero-lead">
+            Rows &amp; Routes is a flight journal built for people who love to fly. Bring your entire flight history over for free, see your routes in 3D, and keep your logbook on your iPhone.
+          </p>
+          <div class="hero-actions">
+            <a class="appstore-btn" href="https://apps.apple.com/app/id6833951586" target="_blank" rel="noopener" aria-label="Download Rows &amp; Routes on the App Store">
+              <svg viewBox="0 0 24 28" fill="currentColor" aria-hidden="true">
+                <path d="M19.66 14.84c-.03-2.99 2.44-4.43 2.55-4.5-1.39-2.04-3.56-2.31-4.32-2.34-1.82-.19-3.58 1.09-4.51 1.09-.94 0-2.38-1.06-3.92-1.03-2.01.03-3.87 1.18-4.91 2.98-2.1 3.64-.54 9.03 1.5 11.98 1 1.44 2.19 3.06 3.76 3 1.51-.06 2.08-.97 3.91-.97 1.82 0 2.34.97 3.93.94 1.63-.03 2.66-1.46 3.65-2.91 1.16-1.68 1.63-3.32 1.66-3.4-.04-.02-3.24-1.25-3.27-4.84h-.03ZM16.68 6.02c.83-1.01 1.39-2.41 1.24-3.81-1.2.05-2.66.8-3.52 1.8-.76.88-1.44 2.31-1.26 3.68 1.34.1 2.71-.68 3.54-1.67Z"/>
+              </svg>
+              <span class="btn-text">
+                <span class="btn-small">Download on the</span>
+                <span class="btn-big">App Store</span>
+              </span>
+            </a>
+            <a class="hero-secondary-link" href="#imports">Explore the app</a>
+          </div>
+          <ul class="hero-facts">
+            <li>Free to download</li>
+            <li>Free history imports</li>
+            <li>No account, ads or tracking</li>
+          </ul>
+        </div>
+
+        <div class="hero-stage" aria-label="Rows &amp; Routes app screenshots">
+          <div class="hero-phone-side hero-phone-side--left">
+            <button type="button" class="phone-trigger" data-lightbox="assets/screenshots/stats.webp" data-caption="Your flying life in numbers — distance, laps around the Earth, countries and fleet mix">
+              <span class="phone">
+                <span class="phone-screen">
+                  <picture>
+                    <source srcset="assets/screenshots/stats.webp" type="image/webp">
+                    <img src="assets/screenshots/stats.jpg" alt="Rows &amp; Routes Stats screen showing 135,683 km flown and 3.4 times around the Earth" width="660" height="1434" loading="eager">
+                  </picture>
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <div class="hero-phone-main">
+            <button type="button" class="phone-trigger" data-lightbox="assets/screenshots/home.webp" data-caption="Every flight on a 3D globe, with your next departure right below">
+              <span class="phone">
+                <span class="phone-screen">
+                  <picture>
+                    <source srcset="assets/screenshots/home.webp" type="image/webp">
+                    <img src="assets/screenshots/home.jpg" alt="Rows &amp; Routes Home screen showing a 3D globe with glowing flight routes and next departure card for SQ 634 from Singapore to Tokyo" width="660" height="1434" loading="eager" fetchpriority="high">
+                  </picture>
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <div class="hero-phone-side hero-phone-side--right">
+            <button type="button" class="phone-trigger" data-lightbox="assets/screenshots/posters.webp" data-caption="Posters of your routes for your feed or your wall">
+              <span class="phone">
+                <span class="phone-screen">
+                  <picture>
+                    <source srcset="assets/screenshots/posters.webp" type="image/webp">
+                    <img src="assets/screenshots/posters.jpg" alt="Rows &amp; Routes Share Your Flights poster studio showing a midnight blue map poster" width="660" height="1434" loading="eager">
+                  </picture>
+                </span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Free History Imports -->
+    <section class="section" id="imports">
+      <div class="wrap split">
+        <div class="phone-col">
+          <div class="phone-wrap">
+            <button type="button" class="phone-trigger" data-lightbox="assets/screenshots/import.webp" data-caption="Import Flights — free, private and directly on your iPhone">
+              <span class="phone phone--light-shadow">
+                <span class="phone-screen">
+                  <picture>
+                    <source srcset="assets/screenshots/import.webp" type="image/webp">
+                    <img src="assets/screenshots/import.jpg" alt="Import Flights screen listing myFlightradar24, FlightMemory, TripIt, Flighty, OpenFlights, LogMy.World, spreadsheets and Calendar" width="660" height="1434" loading="lazy">
+                  </picture>
+                </span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="copy-col">
+          <span class="eyebrow">Always Free</span>
+          <h2>Bring your entire history over. No paywall.</h2>
+          <p class="section-lead">
+            Years of flights shouldn't be held hostage by a subscription. Import everything you've already logged straight onto your iPhone, for free.
+          </p>
+
+          <div class="source-groups">
+            <div>
+              <p class="source-group-label">Direct file imports</p>
+              <div class="chip-list">
+                <span class="chip">myFlightradar24</span>
+                <span class="chip">FlightMemory</span>
+                <span class="chip">TripIt</span>
+                <span class="chip">OpenFlights</span>
+                <span class="chip">Any CSV / Spreadsheet</span>
+              </div>
+            </div>
+
+            <div>
+              <p class="source-group-label">From your inbox, calendar &amp; passes</p>
+              <div class="chip-list">
+                <span class="chip">Booking E-mails &amp; .mbox</span>
+                <span class="chip">Calendar Events</span>
+                <span class="chip">Apple Wallet Passes</span>
+                <span class="chip">Boarding Pass Barcode</span>
+              </div>
+            </div>
+
+            <div>
+              <p class="source-group-label">Guided transfer from other apps</p>
+              <div class="chip-list">
+                <span class="chip chip--subtle">Flighty (CSV or screenshots)</span>
+                <span class="chip chip--subtle">LogMy.World (copy or screenshots)</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="callout-note">
+            <strong>Safe to re-import anytime:</strong> Flights already in your log are skipped automatically, every import runs locally on your iPhone, and any import can be undone.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Smart Logbook & Grouped Trips -->
+    <section class="section section--recessed" id="logbook">
+      <div class="wrap split split--reverse">
+        <div class="copy-col">
+          <span class="eyebrow">Logbook &amp; Trips</span>
+          <h2>A smarter logbook that fills itself in.</h2>
+          <p class="section-lead">
+            Type a flight number and the route fills itself in. Airports, airlines, routes and aircraft are bundled inside the app — so your logbook works fast, even at 38,000 feet.
+          </p>
+
+          <div class="feature-bullets">
+            <div class="bullet-card">
+              <h3>Offline aviation data</h3>
+              <p>Airports, airlines, routes and aircraft models built right in — no connection required to log a flight.</p>
+            </div>
+            <div class="bullet-card">
+              <h3>Every flight detail</h3>
+              <p>Save your seat, cabin class, tail number, booking reference, notes, ratings and up to 10 photos per flight.</p>
+            </div>
+            <div class="bullet-card">
+              <h3>Trips, neatly grouped</h3>
+              <p>Outbound, layovers and return legs come together automatically into stop-by-stop trips with totals.</p>
+            </div>
+            <div class="bullet-card">
+              <h3>Friends' flights too</h3>
+              <p>Keep track of family and friends' trips in their own space without mixing them into your personal stats.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="phone-col">
+          <div class="dual-phones">
+            <div class="phone-primary">
+              <button type="button" class="phone-trigger" data-lightbox="assets/screenshots/logbook.webp" data-caption="Logbook — searchable by airport, city, airline, flight number or year">
+                <span class="phone phone--light-shadow">
+                  <span class="phone-screen">
+                    <picture>
+                      <source srcset="assets/screenshots/logbook.webp" type="image/webp">
+                      <img src="assets/screenshots/logbook.jpg" alt="Logbook screen showing flights grouped by year with aircraft codes and search bar" width="660" height="1434" loading="lazy">
+                    </picture>
+                  </span>
+                </span>
+              </button>
+            </div>
+            <div class="phone-secondary">
+              <button type="button" class="phone-trigger" data-lightbox="assets/screenshots/trips.webp" data-caption="Trips — outbound and return legs grouped stop by stop">
+                <span class="phone phone--light-shadow">
+                  <span class="phone-screen">
+                    <picture>
+                      <source srcset="assets/screenshots/trips.webp" type="image/webp">
+                      <img src="assets/screenshots/trips.jpg" alt="Trips screen grouping multi-leg journeys such as Tokyo, London and New York with country flags and distances" width="660" height="1434" loading="lazy">
+                    </picture>
+                  </span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Stats, Year in Review & Posters (Midnight Showcase) -->
+    <section class="section section--midnight" id="stats">
+      <div class="wrap">
+        <div class="section-header section-header--center">
+          <span class="eyebrow">Stats, Reviews &amp; Posters</span>
+          <h2>Your flying life, made to remember and share.</h2>
+          <p class="section-lead">
+            Every mile, airline, aircraft type and milestone in one place — with a Year in Review and route posters ready for your feed or your wall.
+          </p>
+        </div>
+
+        <div class="trio-grid">
+          <article class="trio-item">
+            <div class="phone-wrap">
+              <button type="button" class="phone-trigger" data-lightbox="assets/screenshots/stats.webp" data-caption="Stats — distance, hours in the air, countries, fleet mix, firsts and goals">
+                <span class="phone">
+                  <span class="phone-screen">
+                    <picture>
+                      <source srcset="assets/screenshots/stats.webp" type="image/webp">
+                      <img src="assets/screenshots/stats.jpg" alt="Stats overview showing total distance, laps around the Earth, countries, airports, airlines, aircraft types and haul mix" width="660" height="1434" loading="lazy">
+                    </picture>
+                  </span>
+                </span>
+              </button>
+            </div>
+            <div class="trio-caption">
+              <h3>Your flying life in numbers</h3>
+              <p>Distance flown, hours in the air, laps around the Earth, countries, airports, airlines and aircraft types — plus personal firsts and bucket-list goals.</p>
+            </div>
+          </article>
+
+          <article class="trio-item">
+            <div class="phone-wrap">
+              <button type="button" class="phone-trigger" data-lightbox="assets/screenshots/year-in-review.webp" data-caption="Year in Review — swipe through your year in flights">
+                <span class="phone">
+                  <span class="phone-screen">
+                    <picture>
+                      <source srcset="assets/screenshots/year-in-review.webp" type="image/webp">
+                      <img src="assets/screenshots/year-in-review.jpg" alt="Year in Review screen titled Your 2026 in flights with bold gold flight count" width="660" height="1434" loading="lazy">
+                    </picture>
+                  </span>
+                </span>
+              </button>
+            </div>
+            <div class="trio-caption">
+              <h3>Your year in flights</h3>
+              <p>Look back on any year with swipeable Year in Review cards celebrating your routes, top airlines and milestones.</p>
+            </div>
+          </article>
+
+          <article class="trio-item">
+            <div class="phone-wrap">
+              <button type="button" class="phone-trigger" data-lightbox="assets/screenshots/posters.webp" data-caption="Route Posters — Story, Square and 30 × 45 cm print formats">
+                <span class="phone">
+                  <span class="phone-screen">
+                    <picture>
+                      <source srcset="assets/screenshots/posters.webp" type="image/webp">
+                      <img src="assets/screenshots/posters.jpg" alt="Share Your Flights poster studio showing route map poster with Story, Square and Print format controls" width="660" height="1434" loading="lazy">
+                    </picture>
+                  </span>
+                </span>
+              </button>
+            </div>
+            <div class="trio-caption">
+              <h3>Posters &amp; globe replay</h3>
+              <p>Turn your routes, numbers or airports into Story, Square or 30 × 45 cm print posters — and replay your flying life across the 3D globe.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Privacy & Data Ownership -->
+    <section class="section" id="privacy">
+      <div class="wrap">
+        <div class="section-header">
+          <span class="eyebrow">On Your Terms</span>
+          <h2>Your logbook belongs to you.</h2>
+          <p class="section-lead">
+            No account walls, no data harvesting, and no lock-in. Your travel history stays private on your device from day one.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="2" width="12" height="20" rx="3"/>
+                <line x1="12" y1="18" x2="12.01" y2="18"/>
+              </svg>
+            </span>
+            <h3>Stays on your iPhone</h3>
+            <p>No account to create and no profile on our servers. Open the app and start logging right away.</p>
+          </div>
+
+          <div class="pillar">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>
+              </svg>
+            </span>
+            <h3>Optional iCloud Sync</h3>
+            <p>Keep your logbook privately synced across your own Apple devices through your personal iCloud, free.</p>
+          </div>
+
+          <div class="pillar">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+            </span>
+            <h3>Export anytime</h3>
+            <p>Download your complete flight log as a CSV spreadsheet or full backup whenever you want.</p>
+          </div>
+
+          <div class="pillar">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </span>
+            <h3>No ads. No tracking.</h3>
+            <p>Zero ad networks, zero analytics trackers. Built independently for people who care about their history.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Free Forever vs. First Class -->
+    <section class="section section--recessed" id="first-class">
+      <div class="wrap">
+        <div class="section-header section-header--center">
+          <span class="eyebrow">Simple, Honest Pricing</span>
+          <h2>Free for your history. First Class for travel days.</h2>
+          <p class="section-lead">
+            Everything you need to import, log, explore and back up your flights stays free forever. First Class is optional and covers live travel-day data and print extras.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="plan-card">
+            <div class="plan-top">
+              <span class="plan-badge">Always Free</span>
+            </div>
+            <h3>Rows &amp; Routes</h3>
+            <p class="plan-price"><strong>$0</strong> · Free forever</p>
+            <p class="plan-desc">The complete flight journal, with no flight limit and no import paywall.</p>
+            <ul class="plan-list">
+              <li>
+                <svg class="plan-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.5 7.56a1 1 0 0 1-1.42 0l-3.5-3.53a1 1 0 1 1 1.42-1.408l2.79 2.813 6.79-6.843a1 1 0 0 1 1.414-.006Z" clip-rule="evenodd"/></svg>
+                <span>Unlimited flight logbook, offline database &amp; automatic Trips</span>
+              </li>
+              <li>
+                <svg class="plan-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.5 7.56a1 1 0 0 1-1.42 0l-3.5-3.53a1 1 0 1 1 1.42-1.408l2.79 2.813 6.79-6.843a1 1 0 0 1 1.414-.006Z" clip-rule="evenodd"/></svg>
+                <span>All history imports &amp; full CSV / backup export</span>
+              </li>
+              <li>
+                <svg class="plan-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.5 7.56a1 1 0 0 1-1.42 0l-3.5-3.53a1 1 0 1 1 1.42-1.408l2.79 2.813 6.79-6.843a1 1 0 0 1 1.414-.006Z" clip-rule="evenodd"/></svg>
+                <span>3D globe, globe Replay viewing, deep stats, firsts &amp; goals</span>
+              </li>
+              <li>
+                <svg class="plan-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.5 7.56a1 1 0 0 1-1.42 0l-3.5-3.53a1 1 0 1 1 1.42-1.408l2.79 2.813 6.79-6.843a1 1 0 0 1 1.414-.006Z" clip-rule="evenodd"/></svg>
+                <span>Year in Review &amp; Midnight Story / Square posters</span>
+              </li>
+              <li>
+                <svg class="plan-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.5 7.56a1 1 0 0 1-1.42 0l-3.5-3.53a1 1 0 1 1 1.42-1.408l2.79 2.813 6.79-6.843a1 1 0 0 1 1.414-.006Z" clip-rule="evenodd"/></svg>
+                <span>Optional iCloud Sync across your Apple devices</span>
+              </li>
+            </ul>
+            <p class="plan-footnote">No trial countdown or surprise lockouts — use Rows &amp; Routes free for as long as you fly.</p>
+          </div>
+
+          <div class="plan-card plan-card--firstclass">
+            <div class="plan-top">
+              <span class="plan-badge">Optional Upgrade</span>
+            </div>
+            <h3>First Class</h3>
+            <p class="plan-price"><strong>$12.99</strong> / year · or $1.99 / month</p>
+            <p class="plan-desc">Includes a 1-week free trial on Yearly. Adds live flight status on travel days and studio extras.</p>
+            <ul class="plan-list">
+              <li>
+                <svg class="plan-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.5 7.56a1 1 0 0 1-1.42 0l-3.5-3.53a1 1 0 1 1 1.42-1.408l2.79 2.813 6.79-6.843a1 1 0 0 1 1.414-.006Z" clip-rule="evenodd"/></svg>
+                <span>Live flight status for your own flights: delays, gates, terminals, baggage belts &amp; cancellations</span>
+              </li>
+              <li>
+                <svg class="plan-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.5 7.56a1 1 0 0 1-1.42 0l-3.5-3.53a1 1 0 1 1 1.42-1.408l2.79 2.813 6.79-6.843a1 1 0 0 1 1.414-.006Z" clip-rule="evenodd"/></svg>
+                <span>Your flight on the Lock Screen and in the Dynamic Island</span>
+              </li>
+              <li>
+                <svg class="plan-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.5 7.56a1 1 0 0 1-1.42 0l-3.5-3.53a1 1 0 1 1 1.42-1.408l2.79 2.813 6.79-6.843a1 1 0 0 1 1.414-.006Z" clip-rule="evenodd"/></svg>
+                <span>Paper &amp; Sunset poster themes, 30 × 45 cm print size &amp; wordmark-free posters</span>
+              </li>
+              <li>
+                <svg class="plan-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.5 7.56a1 1 0 0 1-1.42 0l-3.5-3.53a1 1 0 1 1 1.42-1.408l2.79 2.813 6.79-6.843a1 1 0 0 1 1.414-.006Z" clip-rule="evenodd"/></svg>
+                <span>Replay video export (MP4) of your routes on the globe</span>
+              </li>
+            </ul>
+            <p class="plan-footnote">Why First Class exists: live aviation data costs money per lookup. First Class covers that feed and supports independent development. Prices shown in USD; local App Store pricing applies.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Closing App Store CTA -->
+    <section class="section">
+      <div class="wrap">
+        <div class="cta-banner">
+          <img class="cta-icon" src="icon.png" alt="Rows &amp; Routes app icon" width="76" height="76" loading="lazy">
+          <h2>Ready to see every flight on one globe?</h2>
+          <p>Download Rows &amp; Routes for iPhone and bring your whole flight history over in minutes — free.</p>
+          <a class="appstore-btn" href="https://apps.apple.com/app/id6833951586" target="_blank" rel="noopener" aria-label="Download Rows &amp; Routes on the App Store">
+            <svg viewBox="0 0 24 28" fill="currentColor" aria-hidden="true">
+              <path d="M19.66 14.84c-.03-2.99 2.44-4.43 2.55-4.5-1.39-2.04-3.56-2.31-4.32-2.34-1.82-.19-3.58 1.09-4.51 1.09-.94 0-2.38-1.06-3.92-1.03-2.01.03-3.87 1.18-4.91 2.98-2.1 3.64-.54 9.03 1.5 11.98 1 1.44 2.19 3.06 3.76 3 1.51-.06 2.08-.97 3.91-.97 1.82 0 2.34.97 3.93.94 1.63-.03 2.66-1.46 3.65-2.91 1.16-1.68 1.63-3.32 1.66-3.4-.04-.02-3.24-1.25-3.27-4.84h-.03ZM16.68 6.02c.83-1.01 1.39-2.41 1.24-3.81-1.2.05-2.66.8-3.52 1.8-.76.88-1.44 2.31-1.26 3.68 1.34.1 2.71-.68 3.54-1.67Z"/>
+            </svg>
+            <span class="btn-text">
+              <span class="btn-small">Download on the</span>
+              <span class="btn-big">App Store</span>
+            </span>
+          </a>
+          <p class="cta-meta">For iPhone · Free to download · Optional First Class</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Support & FAQ -->
+    <section class="section section--recessed" id="support">
+      <div class="wrap support-grid">
+        <div class="support-card">
+          <span class="eyebrow">Support</span>
+          <h2>Questions or an odd import?</h2>
+          <p>
+            Have an idea, spotted a missing airport or ran into a flight file that didn't import the way you expected? Write directly and we'll get back to you.
+          </p>
+          <p>
+            Your logbook stays on your iPhone, with optional iCloud Sync. Read the full <a href="https://www.milivon.com/myflight/privacy">privacy policy</a>.
+          </p>
+          <div class="support-actions">
+            <a class="email-btn" href="mailto:support@milivon.com">support@milivon.com</a>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How do I bring flights from another app?</summary>
+            <p>Open <strong>Import Flights</strong> inside Rows &amp; Routes and pick where your flights live today. You'll see step-by-step instructions for myFlightradar24, FlightMemory, TripIt, OpenFlights, spreadsheets, booking e-mails, calendar events, Wallet passes, as well as a guided route for Flighty and LogMy.World.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Is my flight history uploaded to your servers?</summary>
+            <p>No. Your flights live locally on your iPhone, and optional iCloud Sync uses your personal Apple iCloud account. If you subscribe to First Class, only the specific upcoming flight number you look up for live status is queried — our server never sees your logbook.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>What happens if I cancel First Class?</summary>
+            <p>You keep every single flight, photo, stat, Year in Review, import, export and iCloud Sync. Only the live travel-day status card, Lock Screen Live Activity, extra poster themes/print size and Replay MP4 video export require an active First Class subscription.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I export my data if I ever want a backup?</summary>
+            <p>Yes — anytime, for free. Export your entire logbook as a standard CSV spreadsheet or a full backup directly from Settings.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© 2026 <a href="https://www.milivon.com">MILIVON</a></p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://apps.apple.com/app/id6833951586" target="_blank" rel="noopener">App Store</a>
+        <a href="https://www.milivon.com/myflight/privacy">Privacy Policy</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Terms of Use</a>
+        <a href="mailto:support@milivon.com">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Lightweight Screenshot Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">×</button>
+    <div class="lightbox-dialog">
+      <div class="lightbox-phone">
+        <span class="phone">
+          <span class="phone-screen">
+            <img id="lightbox-img" src="" alt="">
+          </span>
+        </span>
+      </div>
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
   </div>
 
-  <div class="features">
-    <div class="feature">
-      <h2>Bring your history over</h2>
-      <p>Import from Flighty, myFlightradar24, TripIt, FlightMemory, OpenFlights, spreadsheets, booking e-mails and Wallet passes. Always free.</p>
-    </div>
-    <div class="feature">
-      <h2>A logbook that fills itself in</h2>
-      <p>Airports, airlines, routes and aircraft built in and offline. Seats, cabins, tail numbers, notes and photos for every flight.</p>
-    </div>
-    <div class="feature">
-      <h2>Stats worth sharing</h2>
-      <p>Distance, hours, countries and firsts, a Year in Review, and posters of your routes.</p>
-    </div>
-  </div>
+  <script>
+    (function () {
+      var lightbox = document.getElementById("lightbox");
+      var img = document.getElementById("lightbox-img");
+      var caption = document.getElementById("lightbox-caption");
+      var closeBtn = document.getElementById("lightbox-close");
+      var lastTrigger = null;
 
-  <section class="support" id="support">
-    <h2>Support</h2>
-    <p>Questions, ideas or a flight that didn't import the way you expected? Write to <a href="mailto:support@milivon.com">support@milivon.com</a> and we'll get back to you.</p>
-    <p>Your logbook stays on your iPhone, with optional iCloud Sync. Read the <a href="https://www.milivon.com/myflight/privacy">privacy policy</a>.</p>
-  </section>
-</main>
-<footer>
-  © 2026 <a href="https://www.milivon.com">MILIVON</a> · <a href="https://www.milivon.com/myflight/privacy">Privacy policy</a> · <a href="mailto:support@milivon.com">Contact</a>
-</footer>
+      function openLightbox(trigger) {
+        lastTrigger = trigger;
+        var src = trigger.getAttribute("data-lightbox");
+        var text = trigger.getAttribute("data-caption") || "";
+        var innerImg = trigger.querySelector("img");
+        img.src = src;
+        img.alt = innerImg ? innerImg.alt : text;
+        caption.textContent = text;
+        lightbox.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+        closeBtn.focus();
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove("is-open");
+        document.body.style.overflow = "";
+        img.src = "";
+        if (lastTrigger) {
+          lastTrigger.focus();
+          lastTrigger = null;
+        }
+      }
+
+      document.querySelectorAll("[data-lightbox]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          openLightbox(btn);
+        });
+      });
+
+      closeBtn.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && lightbox.classList.contains("is-open")) {
+          closeLightbox();
+        }
+      });
+    })();
+  </script>
+
 </body>
 </html>
